@@ -49,6 +49,16 @@ body{font-family:'Inter','Noto Sans KR',sans-serif;background:var(--bg);color:va
 .nl:hover{color:#fff;}
 .nl:hover::after,.nl.act::after{left:1.1rem;right:1.1rem;}
 .nl.act{color:#fff;}
+.nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:9px;background:none;border:none;cursor:pointer;}
+.nav-burger span{display:block;height:2px;width:100%;background:#fff;border-radius:2px;transition:transform 0.25s,opacity 0.25s;}
+.nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-burger.open span:nth-child(2){opacity:0;}
+.nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.nav-mobile{position:fixed;top:var(--nav-h);left:0;right:0;z-index:199;background:rgba(2,5,20,0.98);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;padding:0.4rem 0;max-height:calc(100vh - var(--nav-h));overflow-y:auto;}
+.nav-mobile button{background:none;border:none;text-align:left;color:#fff;font-family:inherit;font-size:0.92rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:0.95rem 1.5rem;cursor:pointer;border-bottom:1px solid rgba(255,255,255,0.06);}
+.nav-mobile button.on{color:#4fa3ff;}
+.nav-mobile button:active{background:rgba(255,255,255,0.06);}
+@media(min-width:701px){.nav-mobile{display:none;}}
 
 /* ── SHARED ── */
 .pg{padding-top:var(--nav-h);min-height:100vh;}
@@ -331,6 +341,7 @@ body{font-family:'Inter','Noto Sans KR',sans-serif;background:var(--bg);color:va
 .pub-n{font-size:0.75rem;font-weight:600;color:var(--text3);padding-top:0.15rem;}
 .pub-t{font-size:0.9rem;font-weight:500;color:var(--text);line-height:1.55;margin-bottom:0.3rem;}
 .pub-a{font-size:0.78rem;color:var(--text2);line-height:1.6;margin-bottom:0.3rem;}
+.pub-me{font-weight:700;text-decoration:underline;text-underline-offset:2px;color:var(--text);}
 .pub-j{font-size:0.78rem;font-style:italic;color:var(--accent);}
 .pub-meta{display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-top:0.3rem;}
 .pub-doi{font-size:0.68rem;font-weight:500;color:var(--accent);text-decoration:none;opacity:0.75;}
@@ -451,6 +462,7 @@ body{font-family:'Inter','Noto Sans KR',sans-serif;background:var(--bg);color:va
 }
 @media(max-width:700px){
   .nav-links{display:none;}
+  .nav-burger{display:flex;}
   .nav-inner{padding:0 1.5rem;}
   .wrap{padding:0 1.5rem;}
   .hero-inner{padding:8rem 0 5rem;}
@@ -589,30 +601,30 @@ const AL=[
 ];
 const PB={
   yonsei:{label:"Yonsei University  \u00b7  2021 \u2013 present",papers:[
-    {n:1,y:2026,t:"Mechanical stress remodelling drives epithelial–mesenchymal transition in the tumour microenvironment",a:"M. An, R. Yu, A. Lin, J. Jang, J. Ohk, Y.-J. Kim, H. Jung, M. Kwak, Y.-W. Jun*, J. Cheon*",j:"Nature Nanotechnology",doi:"10.1038/s41565-026-02282-2"},
-    {n:2,y:2026,t:"Soft Neural Interfaces for Circuit-Level Analysis of Magnetogenetic Deep Brain Stimulation in Parkinson's Disease Models",a:"J. Lee#, Y. Lee#, E. Kim#, H. Seo, M. Oh, H. Joo, S. Lee, J.-H. Lee, H. H. Jung, M. Kwak*, J.-U. Park*",j:"Advanced Healthcare Materials",doi:"10.1002/adhm.202505548"},
-    {n:3,y:2026,t:"Cholesterol-DNA Origami Nanostructures for Synthetic Lipid Rafts Induce Early T Cell Activation Signals",a:"Y. Jung, Y.-J. Kim, K. Noh, S. Lee, M. Kwak*",j:"Advanced Materials Interfaces",doi:"10.1002/admi.202500806"},
-    {n:4,y:2025,t:"Electromagnetic interference-shielded graphene-copper neural interface for real-time electrophysiology under magnetic modulation",a:"M. Oh#, E. Kim#, S.-H. Choi#, J. Lee, S. Lee, J. Lee, J. Lee, J.-H. Lee, M. Kwak*, J.-U. Park*",j:"ACS Nano",doi:"10.1021/acsnano.5c15409"},
-    {n:5,y:2024,t:"In vivo magnetogenetics for cell-type specific targeting and modulation of brain circuits",a:"S.-H. Choi, C. Park, J.-U. Lee, J. Lee, J. Shin, R. Yu, Y. Ambo, W. Shin, J. D. Lah, D. Shin, G. Kim, K. Noh, W. Koh, C. J. Lee, J.-H. Lee, M. Kwak*, J. Cheon*",j:"Nature Nanotechnology",doi:"10.1038/s41565-024-01694-2"},
-    {n:6,y:2024,t:"A magnetically-powered nanomachine with a DNA clutch",a:"M. Lin, J.-U. Lee, Y. Kim, G. Kim, Y. Jung, A. Jo, M. Park, S. Lee, J. D. Lah, J. Park, K. Noh, J.-H. Lee, M. Kwak, D. Lungerich*, J. Cheon*",j:"Nature Nanotechnology",doi:"10.1038/s41565-023-01599-6"},
-    {n:7,y:2024,t:"Nanoscale magneto-mechanical-genetics of deep brain neurons reversing motor deficits in Parkinsonian mice",a:"W. Shin, Y. Lee, J. Lim, Y. Lee, J. D. Lah, S. Lee, J.-U. Lee, R. Yu, P. H. Lee, J.-H. Lee, M. Kwak*, J. Cheon*",j:"Nano Letters",doi:"10.1021/acs.nanolett.3c03899"},
-    {n:8,y:2023,t:"Hydrogel magnetomechanical actuator (h-MMA) nanoparticles for wireless remote control of mechanosignaling in vivo",a:"S. Jeong#, W. Shin#, M. Park, J.-U. Lee, Y. Lim, K. Noh, J.-H. Lee, Y.-W. Jun*, M. Kwak*, J. Cheon*",j:"Nano Letters",doi:"10.1021/acs.nanolett.3c01207"},
-    {n:9,y:2023,t:"Magneto-acoustic protein nanostructures for non-invasive imaging of tissue mechanics in vivo",a:"W.-S. Kim#, S. Min#, S. K. Kim, S. Kang, E. Criado-Hidalgo, H. Davis, A. Bar-Zion, D. Malounda, Y. H. Kim, J.-H. Lee, S. H. Bae, J. G. Lee, M. Kwak, S.-W. Cho*, M. G. Shapiro*, J. Cheon*",j:"Nature Materials",doi:"10.1038/s41563-023-01688-w"},
+    {n:1,y:2026,t:"Mechanical stress remodelling drives epithelial–mesenchymal transition in the tumour microenvironment",a:"M. An, R. Yu, A. Lin, J. Jang, J. Ohk, Y.-J. Kim, H. Jung, @@M. Kwak@@, Y.-W. Jun*, J. Cheon*",j:"Nature Nanotechnology",doi:"10.1038/s41565-026-02282-2"},
+    {n:2,y:2026,t:"Soft Neural Interfaces for Circuit-Level Analysis of Magnetogenetic Deep Brain Stimulation in Parkinson's Disease Models",a:"J. Lee#, Y. Lee#, E. Kim#, H. Seo, M. Oh, H. Joo, S. Lee, J.-H. Lee, H. H. Jung, @@M. Kwak@@*, J.-U. Park*",j:"Advanced Healthcare Materials",doi:"10.1002/adhm.202505548"},
+    {n:3,y:2026,t:"Cholesterol-DNA Origami Nanostructures for Synthetic Lipid Rafts Induce Early T Cell Activation Signals",a:"Y. Jung, Y.-J. Kim, K. Noh, S. Lee, @@M. Kwak@@*",j:"Advanced Materials Interfaces",doi:"10.1002/admi.202500806"},
+    {n:4,y:2025,t:"Electromagnetic interference-shielded graphene-copper neural interface for real-time electrophysiology under magnetic modulation",a:"M. Oh#, E. Kim#, S.-H. Choi#, J. Lee, S. Lee, J. Lee, J. Lee, J.-H. Lee, @@M. Kwak@@*, J.-U. Park*",j:"ACS Nano",doi:"10.1021/acsnano.5c15409"},
+    {n:5,y:2024,t:"In vivo magnetogenetics for cell-type specific targeting and modulation of brain circuits",a:"S.-H. Choi, C. Park, J.-U. Lee, J. Lee, J. Shin, R. Yu, Y. Ambo, W. Shin, J. D. Lah, D. Shin, G. Kim, K. Noh, W. Koh, C. J. Lee, J.-H. Lee, @@M. Kwak@@*, J. Cheon*",j:"Nature Nanotechnology",doi:"10.1038/s41565-024-01694-2"},
+    {n:6,y:2024,t:"A magnetically-powered nanomachine with a DNA clutch",a:"M. Lin, J.-U. Lee, Y. Kim, G. Kim, Y. Jung, A. Jo, M. Park, S. Lee, J. D. Lah, J. Park, K. Noh, J.-H. Lee, @@M. Kwak@@, D. Lungerich*, J. Cheon*",j:"Nature Nanotechnology",doi:"10.1038/s41565-023-01599-6"},
+    {n:7,y:2024,t:"Nanoscale magneto-mechanical-genetics of deep brain neurons reversing motor deficits in Parkinsonian mice",a:"W. Shin, Y. Lee, J. Lim, Y. Lee, J. D. Lah, S. Lee, J.-U. Lee, R. Yu, P. H. Lee, J.-H. Lee, @@M. Kwak@@*, J. Cheon*",j:"Nano Letters",doi:"10.1021/acs.nanolett.3c03899"},
+    {n:8,y:2023,t:"Hydrogel magnetomechanical actuator (h-MMA) nanoparticles for wireless remote control of mechanosignaling in vivo",a:"S. Jeong#, W. Shin#, M. Park, J.-U. Lee, Y. Lim, K. Noh, J.-H. Lee, Y.-W. Jun*, @@M. Kwak@@*, J. Cheon*",j:"Nano Letters",doi:"10.1021/acs.nanolett.3c01207"},
+    {n:9,y:2023,t:"Magneto-acoustic protein nanostructures for non-invasive imaging of tissue mechanics in vivo",a:"W.-S. Kim#, S. Min#, S. K. Kim, S. Kang, E. Criado-Hidalgo, H. Davis, A. Bar-Zion, D. Malounda, Y. H. Kim, J.-H. Lee, S. H. Bae, J. G. Lee, @@M. Kwak@@, S.-W. Cho*, M. G. Shapiro*, J. Cheon*",j:"Nature Materials",doi:"10.1038/s41563-023-01688-w"},
   ]},
   ucsf:{label:"Post-doc @ UCSF  ·  2017 – 2020",papers:[
-    {n:1,y:2022,t:"Adherens junctions organize size-selective proteolytic hotspots critical for Notch signalling",a:"Kwak M#, Southard KM#, Kim WR, et al., Gartner Z*, Jun YW*",j:"Nature Cell Biology",doi:"10.1038/s41556-022-01031-6"},
+    {n:1,y:2022,t:"Adherens junctions organize size-selective proteolytic hotspots critical for Notch signalling",a:"@@Kwak M@@#, Southard KM#, Kim WR, et al., Gartner Z*, Jun YW*",j:"Nature Cell Biology",doi:"10.1038/s41556-022-01031-6"},
     {n:2,y:2019,t:"Lipopeptide-based nanosome-mediated delivery of hyperaccurate CRISPR/Cas9 ribonucleoprotein for gene editing",a:"Thach TT, Bae DH, Kim NH, et al., Kim YH*",j:"Small",doi:"10.1002/smll.201903172"},
-    {n:3,y:2019,t:"Small, clickable, and monovalent magnetofluorescent nanoparticles enable mechanogenetic regulation of receptors",a:"Kwak M#, Gu W#, et al., Cheon J*, Jun YW*",j:"Nano Letters",doi:"10.1021/acs.nanolett.9b00891"},
+    {n:3,y:2019,t:"Small, clickable, and monovalent magnetofluorescent nanoparticles enable mechanogenetic regulation of receptors",a:"@@Kwak M@@#, Gu W#, et al., Cheon J*, Jun YW*",j:"Nano Letters",doi:"10.1021/acs.nanolett.9b00891"},
   ]},
   yale:{label:"Ph.D. @ Yale University  ·  2011 – 2016",papers:[
     {n:1,y:2019,t:"Subclonal cooperation drives metastasis by modulating local and systemic immune microenvironments",a:"Janiszewska M, et al., Fan R, Michor F, McAllister SS, Polyak K*",j:"Nature Cell Biology",doi:"10.1038/s41556-019-0346-x"},
     {n:2,y:2018,t:"Single-cell microRNA/mRNA co-sequencing reveals non-genetic heterogeneity and novel regulatory mechanisms",a:"Wang N, Zheng J, et al., Fan R, Lu J",j:"Nature Communications",doi:"10.1038/s41467-018-07981-6"},
     {n:3,y:2017,t:"Immune escape in breast cancer during in situ to invasive carcinoma transition",a:"Huh SJ, et al., Fan R, Michor F, Polyak K",j:"Cancer Discovery",doi:"10.1158/2159-8290.CD-17-0222"},
     {n:4,y:2017,t:"Novel synergistic IL-6 and IL-8 paracrine signaling pathway infers a strategy to inhibit tumor cell migration",a:"Jayatilaka H, et al., Fan R, Gilkes DM, Wirtz D",j:"Nature Communications",doi:"10.1038/ncomms15584"},
-    {n:5,y:2015,t:"Interfacing Inorganic Nanowire Arrays and Living Cells for Cellular Function Analysis",a:"Kwak M#, Han L#, Chen JJ, Fan R",j:"Small",doi:"10.1002/smll.201501236"},
-    {n:6,y:2015,t:"JAK-STAT pathway activation in malignant and nonmalignant cells contributes to MPN pathogenesis",a:"Kleppe M#, Kwak M#, et al., Fan R*, Levine RL*",j:"Cancer Discovery",doi:"10.1158/2159-8290.CD-14-0736"},
-    {n:7,y:2014,t:"Nanowire array chips for molecular typing of rare trafficking leukocytes",a:"Kwak M, Kim DJ, Lee MR, et al., Fan R",j:"Nanoscale",doi:"10.1039/c3nr06465d"},
-    {n:8,y:2013,t:"Single-cell protein secretomic signatures as potential correlates to tumor cell lineage evolution",a:"Kwak M, Mu L, Lu Y, et al., Fan R",j:"Frontiers in Oncology",doi:"10.3389/fonc.2013.00010"},
+    {n:5,y:2015,t:"Interfacing Inorganic Nanowire Arrays and Living Cells for Cellular Function Analysis",a:"@@Kwak M@@#, Han L#, Chen JJ, Fan R",j:"Small",doi:"10.1002/smll.201501236"},
+    {n:6,y:2015,t:"JAK-STAT pathway activation in malignant and nonmalignant cells contributes to MPN pathogenesis",a:"Kleppe M#, @@Kwak M@@#, et al., Fan R*, Levine RL*",j:"Cancer Discovery",doi:"10.1158/2159-8290.CD-14-0736"},
+    {n:7,y:2014,t:"Nanowire array chips for molecular typing of rare trafficking leukocytes",a:"@@Kwak M@@, Kim DJ, Lee MR, et al., Fan R",j:"Nanoscale",doi:"10.1039/c3nr06465d"},
+    {n:8,y:2013,t:"Single-cell protein secretomic signatures as potential correlates to tumor cell lineage evolution",a:"@@Kwak M@@, Mu L, Lu Y, et al., Fan R",j:"Frontiers in Oncology",doi:"10.3389/fonc.2013.00010"},
     {n:9,y:2012,t:"Nanowire substrate-based laser scanning cytometry for quantitation of circulating tumor cells",a:"Lee SK, Kim GS, Wu Y, et al., Fan R",j:"Nano Letters",doi:"10.1021/nl2041707"},
   ]}
 };
@@ -772,6 +784,7 @@ function MCard({m}){
 }
 
 function Nav({pg,go}){
+  const [mOpen,sMOpen]=useState(false);
   const onTeam=(pg==="pi"||pg==="members");
   const onBoards=(pg==="news"||pg==="gallery");
   return <nav className="nav">
@@ -803,7 +816,18 @@ function Nav({pg,go}){
         </div>
         <button className={"nl"+(pg==="join"?" act":"")} onClick={()=>go("join")}>Join the Lab</button>
       </div>
+      <button className={"nav-burger"+(mOpen?" open":"")} aria-label="Menu" onClick={()=>sMOpen(!mOpen)}><span></span><span></span><span></span></button>
     </div>
+    {mOpen&&<div className="nav-mobile">
+      <button className={pg==="home"?"on":""} onClick={()=>{go("home");sMOpen(false);}}>Home</button>
+      <button className={pg==="research"?"on":""} onClick={()=>{go("research");sMOpen(false);}}>Research</button>
+      <button className={pg==="pi"?"on":""} onClick={()=>{go("pi");sMOpen(false);}}>Principal Investigator</button>
+      <button className={pg==="members"?"on":""} onClick={()=>{go("members");sMOpen(false);}}>Members</button>
+      <button className={pg==="publications"?"on":""} onClick={()=>{go("publications");sMOpen(false);}}>Publications</button>
+      <button className={pg==="news"?"on":""} onClick={()=>{go("news");sMOpen(false);}}>News</button>
+      <button className={pg==="gallery"?"on":""} onClick={()=>{go("gallery");sMOpen(false);}}>Gallery</button>
+      <button className={pg==="join"?"on":""} onClick={()=>{go("join");sMOpen(false);}}>Join the Lab</button>
+    </div>}
   </nav>;
 }
 
@@ -1046,7 +1070,7 @@ function Publications(){
             <div className="pub-n">{p.n}.</div>
             <div>
               <div className="pub-t">{p.t}</div>
-              <div className="pub-a">{p.a}</div>
+              <div className="pub-a">{p.a.split("@@").map((s,i)=>i%2?<span key={i} className="pub-me">{s}</span>:s)}</div>
               <div className="pub-meta">
                 <span className="pub-j">{p.j} ({p.y})</span>
                 {p.doi&&<a href={"https://doi.org/"+p.doi} target="_blank" className="pub-doi">DOI →</a>}
